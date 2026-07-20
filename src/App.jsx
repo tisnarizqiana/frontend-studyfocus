@@ -7,6 +7,9 @@ import Dashboard from './pages/Dashboard';
 import LandingPage from './pages/LandingPage';
 import ScheduleKanban from './pages/ScheduleKanban';
 import Subscription from './pages/Subscription';
+import FocusRoom from './pages/FocusRoom';
+import FloatingPomodoro from './components/FloatingPomodoro';
+import MobileNavbar from './components/MobileNavbar';
 
 // Protected Route Wrapper
 const ProtectedRoute = ({ children }) => {
@@ -32,7 +35,8 @@ const PublicRoute = ({ children }) => {
 
 function App() {
   return (
-    <Routes>
+    <>
+      <Routes>
       <Route 
         path="/" 
         element={<LandingPage />} 
@@ -74,6 +78,15 @@ function App() {
         } 
       />
 
+      <Route 
+        path="/focus" 
+        element={
+          <ProtectedRoute>
+            <FocusRoom />
+          </ProtectedRoute>
+        } 
+      />
+
       {/* Halaman Langganan */}
       <Route 
         path="/subscription" 
@@ -86,6 +99,9 @@ function App() {
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    <FloatingPomodoro />
+    <MobileNavbar />
+    </>
   );
 }
 

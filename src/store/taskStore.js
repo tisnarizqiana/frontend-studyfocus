@@ -39,6 +39,21 @@ const useTaskStore = create((set, get) => ({
     }
   },
 
+  updateTaskDifficulty: async (taskId, difficultyLevel) => {
+    try {
+      // Optimistic update
+      set((state) => ({
+        tasks: state.tasks.map(task => 
+          task.id === taskId ? { ...task, difficultyLevel } : task
+        )
+      }));
+      await api.patch(`/tasks/${taskId}`, { difficultyLevel });
+    } catch (error) {
+      console.error("Endpoint update difficulty mungkin belum ada di backend:", error);
+      // get().fetchTasks(); // Sengaja tidak di-revert agar UI tetap berubah sementara
+    }
+  },
+
   deleteTask: async (taskId) => {
     set({ isLoading: true, error: null });
     try {

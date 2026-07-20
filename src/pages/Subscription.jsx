@@ -24,106 +24,128 @@ export default function Subscription() {
   };
 
   return (
-    <div className="p-8 max-w-6xl mx-auto">
-      <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold text-gray-900">Pilih Paket Belajar Anda</h1>
-        <p className="text-gray-500 mt-2">Dapatkan fitur AI tanpa batas dan sinkronisasi otomatis</p>
+    <div className="min-h-screen bg-[#f7f9fb] text-[#0F172A] font-sans selection:bg-[#DBEAFE] selection:text-[#001a42] py-10 pb-32 md:py-20 px-6 flex flex-col items-center">
+      
+      {/* Header Section */}
+      <div className="text-center max-w-2xl mb-16">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-[11px] font-bold uppercase tracking-widest mb-6">
+          <Star size={12} className="fill-blue-600" />
+          <span>StudyFocus Premium</span>
+        </div>
+        <h1 className="text-[40px] md:text-[52px] font-extrabold text-[#0F172A] leading-[1.1] tracking-tight mb-5">
+          Invest in your <span className="text-[#2563EB]">Focus.</span>
+        </h1>
+        <p className="text-[16px] text-[#64748B] font-medium leading-relaxed px-4">
+          Upgrade your study routine with unlimited AI assistance, advanced analytics, and seamless calendar sync. Choose the plan that fits your ambition.
+        </p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-8 mt-12">
+      {/* Pricing Cards */}
+      <div className="grid md:grid-cols-3 gap-6 max-w-6xl w-full items-start">
+        
         {/* Basic Plan */}
-        <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col">
-          <div className="mb-4">
-            <h3 className="text-xl font-bold text-gray-900">Basic</h3>
-            <p className="text-gray-500 text-sm mt-1">Sempurna untuk memulai</p>
-          </div>
+        <div className="bg-white p-8 rounded-[32px] border border-[#eceef0] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all flex flex-col h-full mt-4">
           <div className="mb-6">
-            <span className="text-4xl font-extrabold text-gray-900">Rp0</span>
-            <span className="text-gray-500">/bulan</span>
+            <h3 className="text-[20px] font-bold text-[#0F172A]">Basic</h3>
+            <p className="text-[#64748B] text-[13px] font-medium mt-1">Perfect for getting started</p>
           </div>
-          <ul className="space-y-4 flex-1 mb-8">
-            <li className="flex items-center gap-3 text-sm text-gray-600">
-              <Check size={18} className="text-green-500" /> Manajemen Tugas Kanban
+          <div className="mb-8 flex items-baseline gap-1">
+            <span className="text-[42px] font-extrabold text-[#0F172A] tracking-tight">Free</span>
+          </div>
+          <ul className="space-y-4 flex-1 mb-10">
+            <li className="flex items-start gap-3 text-[14px] font-medium text-[#424754]">
+              <div className="mt-0.5 bg-[#f2f4f6] p-1 rounded-full text-[#64748B]"><Check size={14} strokeWidth={3} /></div> 
+              Kanban Task Management
             </li>
-            <li className="flex items-center gap-3 text-sm text-gray-600">
-              <Check size={18} className="text-green-500" /> Pomodoro Timer
+            <li className="flex items-start gap-3 text-[14px] font-medium text-[#424754]">
+              <div className="mt-0.5 bg-[#f2f4f6] p-1 rounded-full text-[#64748B]"><Check size={14} strokeWidth={3} /></div> 
+              Pomodoro Focus Timer
             </li>
-            <li className="flex items-center gap-3 text-sm text-gray-600">
-              <Check size={18} className="text-green-500" /> AI Task Breakdown (Terbatas)
+            <li className="flex items-start gap-3 text-[14px] font-medium text-[#424754]">
+              <div className="mt-0.5 bg-[#f2f4f6] p-1 rounded-full text-[#64748B]"><Check size={14} strokeWidth={3} /></div> 
+              AI Task Breakdown (Limited)
             </li>
           </ul>
           <button 
             disabled={user?.role === 'basic' || !user?.role || user?.role === 'student'}
-            className="w-full py-3 px-4 rounded-xl font-medium bg-gray-100 text-gray-700 disabled:opacity-50"
+            className="w-full py-3.5 px-6 rounded-full text-[14px] font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed border-2 border-[#eceef0] text-[#0F172A] hover:border-[#0F172A]"
           >
-            {user?.role === 'basic' || user?.role === 'student' || !user?.role ? 'Paket Saat Ini' : 'Pilih Basic'}
+            {user?.role === 'basic' || user?.role === 'student' || !user?.role ? 'Current Plan' : 'Select Basic'}
           </button>
         </div>
 
-        {/* Premium Plan */}
-        <div className="bg-gradient-to-b from-blue-600 to-indigo-700 p-8 rounded-2xl shadow-xl flex flex-col relative transform md:-translate-y-4">
-          <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide flex items-center gap-1">
-            <Star size={12} /> Paling Populer
+        {/* Premium Plan (Highlighted) */}
+        <div className="bg-[#0F172A] p-8 rounded-[32px] shadow-[0_20px_40px_rgba(15,23,42,0.2)] flex flex-col h-full relative transform md:-translate-y-4 border border-[#1e293b]">
+          <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#2563EB] text-white text-[11px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-[0_4px_12px_rgba(37,99,235,0.4)]">
+            Most Popular
           </div>
-          <div className="mb-4">
-            <h3 className="text-xl font-bold text-white">Premium</h3>
-            <p className="text-blue-200 text-sm mt-1">Produktivitas maksimal</p>
+          <div className="mb-6 mt-2">
+            <h3 className="text-[20px] font-bold text-white">Premium</h3>
+            <p className="text-[#94a3b8] text-[13px] font-medium mt-1">Maximum productivity unlocked</p>
           </div>
-          <div className="mb-6">
-            <span className="text-4xl font-extrabold text-white">Rp49k</span>
-            <span className="text-blue-200">/bulan</span>
+          <div className="mb-8 flex items-baseline gap-1">
+            <span className="text-[42px] font-extrabold text-white tracking-tight">Rp49k</span>
+            <span className="text-[#94a3b8] text-[14px] font-medium">/mo</span>
           </div>
-          <ul className="space-y-4 flex-1 mb-8 text-blue-50">
-            <li className="flex items-center gap-3 text-sm">
-              <Check size={18} className="text-yellow-400" /> Semua fitur Basic
+          <ul className="space-y-4 flex-1 mb-10">
+            <li className="flex items-start gap-3 text-[14px] font-medium text-white">
+              <div className="mt-0.5 bg-[#2563EB]/20 p-1 rounded-full text-[#3b82f6]"><Check size={14} strokeWidth={3} /></div> 
+              Everything in Basic
             </li>
-            <li className="flex items-center gap-3 text-sm font-semibold">
-              <Zap size={18} className="text-yellow-400" /> AI Tutor Chatbot Unlimited
+            <li className="flex items-start gap-3 text-[14px] font-bold text-white">
+              <div className="mt-0.5 bg-[#2563EB] p-1 rounded-full text-white shadow-[0_0_10px_rgba(37,99,235,0.5)]"><Zap size={14} fill="currentColor" /></div> 
+              Unlimited AI Tutor Chatbot
             </li>
-            <li className="flex items-center gap-3 text-sm font-semibold">
-              <Check size={18} className="text-yellow-400" /> Analitik Mingguan
+            <li className="flex items-start gap-3 text-[14px] font-medium text-white">
+              <div className="mt-0.5 bg-[#2563EB]/20 p-1 rounded-full text-[#3b82f6]"><Check size={14} strokeWidth={3} /></div> 
+              Weekly Focus Analytics
             </li>
-            <li className="flex items-center gap-3 text-sm font-semibold">
-              <Check size={18} className="text-yellow-400" /> Sinkronisasi Google Calendar
+            <li className="flex items-start gap-3 text-[14px] font-medium text-white">
+              <div className="mt-0.5 bg-[#2563EB]/20 p-1 rounded-full text-[#3b82f6]"><Check size={14} strokeWidth={3} /></div> 
+              Google Calendar Auto-Sync
             </li>
           </ul>
           <button 
             onClick={() => handleUpgrade('premium')}
             disabled={loading || user?.role === 'premium'}
-            className="w-full py-3 px-4 rounded-xl font-bold bg-white text-blue-600 hover:bg-blue-50 transition-colors disabled:opacity-50"
+            className="w-full py-3.5 px-6 rounded-full text-[14px] font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-[#2563EB] text-white hover:bg-[#1D4ED8] shadow-[0_4px_12px_rgba(37,99,235,0.3)] active:scale-95"
           >
-            {loading ? 'Memproses...' : user?.role === 'premium' ? 'Paket Saat Ini' : 'Upgrade Premium'}
+            {loading ? 'Processing...' : user?.role === 'premium' ? 'Current Plan' : 'Upgrade to Premium'}
           </button>
         </div>
 
-        {/* B2B / Campus Plan */}
-        <div className="bg-white p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col">
-          <div className="mb-4">
-            <h3 className="text-xl font-bold text-gray-900">Lisensi Kampus</h3>
-            <p className="text-gray-500 text-sm mt-1">Untuk BEM & Universitas</p>
-          </div>
+        {/* B2B Plan */}
+        <div className="bg-white p-8 rounded-[32px] border border-[#eceef0] shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all flex flex-col h-full mt-4">
           <div className="mb-6">
-            <span className="text-4xl font-extrabold text-gray-900">B2B</span>
+            <h3 className="text-[20px] font-bold text-[#0F172A]">Campus License</h3>
+            <p className="text-[#64748B] text-[13px] font-medium mt-1">For BEM & Universities</p>
           </div>
-          <ul className="space-y-4 flex-1 mb-8">
-            <li className="flex items-center gap-3 text-sm text-gray-600">
-              <Building size={18} className="text-indigo-500" /> Dashboard Analytics Kampus
+          <div className="mb-8 flex items-baseline gap-1">
+            <span className="text-[42px] font-extrabold text-[#0F172A] tracking-tight">Custom</span>
+          </div>
+          <ul className="space-y-4 flex-1 mb-10">
+            <li className="flex items-start gap-3 text-[14px] font-medium text-[#424754]">
+              <div className="mt-0.5 bg-[#f2f4f6] p-1 rounded-full text-[#64748B]"><Building size={14} strokeWidth={3} /></div> 
+              Campus Analytics Dashboard
             </li>
-            <li className="flex items-center gap-3 text-sm text-gray-600">
-              <Check size={18} className="text-indigo-500" /> Domain khusus (@kampus.ac.id)
+            <li className="flex items-start gap-3 text-[14px] font-medium text-[#424754]">
+              <div className="mt-0.5 bg-[#f2f4f6] p-1 rounded-full text-[#64748B]"><Check size={14} strokeWidth={3} /></div> 
+              Custom Domain (@kampus.ac.id)
             </li>
-            <li className="flex items-center gap-3 text-sm text-gray-600">
-              <Check size={18} className="text-indigo-500" /> Manajemen tugas kolaboratif
+            <li className="flex items-start gap-3 text-[14px] font-medium text-[#424754]">
+              <div className="mt-0.5 bg-[#f2f4f6] p-1 rounded-full text-[#64748B]"><Check size={14} strokeWidth={3} /></div> 
+              Collaborative Task Management
             </li>
           </ul>
           <button 
             onClick={() => handleUpgrade('b2b')}
             disabled={loading || user?.role === 'b2b'}
-            className="w-full py-3 px-4 rounded-xl font-medium bg-gray-900 text-white hover:bg-gray-800 transition-colors disabled:opacity-50"
+            className="w-full py-3.5 px-6 rounded-full text-[14px] font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-[#f2f4f6] text-[#0F172A] hover:bg-[#eceef0]"
           >
-             {loading ? 'Memproses...' : user?.role === 'b2b' ? 'Paket Saat Ini' : 'Hubungi Sales (Demo B2B)'}
+             {loading ? 'Processing...' : user?.role === 'b2b' ? 'Current Plan' : 'Contact Sales'}
           </button>
         </div>
+
       </div>
     </div>
   );

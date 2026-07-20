@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { playAlarmSound } from "../lib/audio";
+import { playAlarmSound, playTickSound } from "../lib/audio";
 import api from "../lib/axios";
 
 const MODES = {
@@ -56,7 +56,13 @@ const usePomodoroStore = create((set, get) => ({
     const interval = setInterval(() => {
       const { timeLeft, mode, pauseTimer, handleSessionEnd } = get();
       if (timeLeft > 0) {
-        set({ timeLeft: timeLeft - 1 });
+        const newTime = timeLeft - 1;
+        set({ timeLeft: newTime });
+        
+        // Suara detak bom di 10 detik terakhir untuk SEMUA mode
+        if (newTime <= 10 && newTime > 0) {
+          playTickSound(newTime <= 3); // Lebih intens di 3 detik terakhir
+        }
       } else {
         pauseTimer();
         handleSessionEnd(mode);
@@ -69,6 +75,30 @@ const usePomodoroStore = create((set, get) => ({
     const { intervalId } = get();
     if (intervalId) clearInterval(intervalId);
     set({ isRunning: false, intervalId: null });
+  },
+
+  stopAndSaveTimer: async () => {
+    const { mode, timeLeft, pauseTimer, resetTimer } = get();
+    pauseTimer();
+    
+    // Hitung berapa menit yang sudah berlalu
+    const elapsedSeconds = mode.duration - timeLeft;
+    const elapsedMinutes = Math.floor(elapsedSeconds / 60);
+
+    // Kalau ada setidaknya 1 menit penuh yang berjalan, kita simpan
+    if (elapsedMinutes > 0) {
+      try {
+        await api.post("/focus", {
+          duration: elapsedMinutes,
+          type: mode.id,
+        });
+        window.dispatchEvent(new Event("focusSessionEnded"));
+      } catch (err) {
+        console.error("Gagal menyimpan sesi fokus parsial", err);
+      }
+    }
+    
+    resetTimer();
   },
 
   resetTimer: () => {
